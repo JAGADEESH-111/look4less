@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriceFinder - Compare Prices</title>
+    <link rel="stylesheet" href="C:\Users\Student\desktop\look4less\frontend\style.css">
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="navbar">
+        <h2>PriceFinder</h2>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Login</a>
+        </div>
+    </nav>
+
+    <!-- Main Section -->
+    <main class="hero">
+
+        <h1>Find the Best Price for Anything</h1>
+
+        <p>Search products, compare prices and save money.</p>
+
+        <!-- Search Bar -->
+        <div class="search-box">
+            <input
+                type="text"
+                placeholder="Search any product..."
+                id="productSearch"
+            >
+
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <h3>Or upload a product image</h3>
+
+        <!-- Image Upload -->
+        <div class="upload-box">
+
+            <input
+                type="file"
+                id="imageInput"
+                accept="image/*"
+                hidden
+            >
+
+            <label for="imageInput">
+                <span>📷</span>
+                <p>Click to upload or drag an image here</p>
+                <small>PNG, JPG, JPEG supported</small>
+            </label>
+
+        </div>
+
+        <div id="imagePreview"></div>
+
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
