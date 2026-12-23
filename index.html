@@ -4,64 +4,226 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PriceFinder - Compare Prices</title>
-    <link rel="stylesheet" href="./style.css">
+
+    <title>PriceFinder - Shop Smarter</title>
+    <link rel="stylesheet" href="C:/Users/STUDENT/Desktop/look4less/frontend/style.css">
 </head>
+
 <body>
-    
-    <!-- Navbar -->
-    <nav class="navbar">
-        <h2>PriceFinder</h2>
 
-        <div class="nav-links">
-            <a href="#">Home</a>
-            <a href="#">About</a>
-            <a href="#">Login</a>
-        </div>
-    </nav>
+    <!-- NAVBAR -->
+    <header class="navbar">
 
-    <!-- Main Section -->
-    <main class="hero">
-
-        <h1>Find the Best Price for Anything</h1>
-
-        <p>Search products, compare prices and save money.</p>
-
-        <!-- Search Bar -->
-        <div class="search-box">
-            <input
-                type="text"
-                placeholder="Search any product..."
-                id="productSearch"
-            >
-
-            <button id="searchBtn">Search</button>
+        <div class="logo">
+            <span>⌕</span> PriceFinder
         </div>
 
-        <h3>Or upload a product image</h3>
+        <nav>
+            <a href="#" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#">Wishlist</a>
+        </nav>
 
-        <!-- Image Upload -->
-        <div class="upload-box">
+        <button class="login-btn">Login</button>
 
-            <input
-                type="file"
-                id="imageInput"
-                accept="image/*"
-                hidden
-            >
+    </header>
 
-            <label for="imageInput">
-                <span>📷</span>
-                <p>Click to upload or drag an image here</p>
-                <small>PNG, JPG, JPEG supported</small>
-            </label>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <!-- LEFT CONTENT -->
+        <div class="hero-content">
+
+            <div class="tagline">
+                ⚡ Smart Shopping Assistant
+            </div>
+
+            <h1>
+                Shop Smarter.<br>
+                <span>Pay Less.</span>
+            </h1>
+
+            <p class="description">
+                Search products, compare prices and
+                find the best deals across multiple stores.
+            </p>
+
+
+            <!-- SEARCH PANEL -->
+            <div class="search-panel">
+
+                <div class="search-tabs">
+                    <button class="tab active">
+                        🔍 Search by Name
+                    </button>
+
+                    <button class="tab">
+                        ▣ Search by Image
+                    </button>
+                </div>
+
+                <div class="search-row">
+
+                    <input
+                        type="text"
+                        placeholder="Enter product name..."
+                    >
+
+                    <button class="search-btn">
+                        🔍 Search
+                    </button>
+
+                </div>
+
+                <div class="or-text">OR</div>
+
+                <!-- IMAGE UPLOAD -->
+                <label class="upload-area" for="productImage">
+
+                    <div class="upload-icon">☁</div>
+
+                    <h3>Drag & Drop an Image Here</h3>
+
+                    <p>or click to upload</p>
+
+                    <input
+                        type="file"
+                        id="productImage"
+                        accept="image/*"
+                        hidden
+                    >
+
+                </label>
+
+            </div>
 
         </div>
 
-        <div id="imagePreview"></div>
 
-    </main>
+        <!-- RIGHT ILLUSTRATION -->
+        <div class="hero-visual">
 
-    <script src="js/main.js"></script>
+            <div class="visual-circle"></div>
+
+            <div class="store-card store-one">
+                <span>🛒</span>
+                <small>Shopping</small>
+            </div>
+
+            <div class="store-card store-two">
+                <span>🏷️</span>
+                <small>Best Deals</small>
+            </div>
+
+            <div class="shopper">
+                <div class="shopper-head">
+                    😊
+                </div>
+
+                <div class="shopper-body">
+                    🛍️
+                </div>
+            </div>
+
+            <div class="price-card">
+                <span>🏆 Best Price</span>
+                <h2>₹2,499</h2>
+            </div>
+
+            <div class="discount">
+                %
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- POPULAR CATEGORIES -->
+    <section class="categories" id="about">
+
+        <h2>Popular Categories</h2>
+
+        <div class="category-container">
+
+            <div class="category-card">
+                <span>📱</span>
+                <p>Mobiles</p>
+            </div>
+
+            <div class="category-card">
+                <span>💻</span>
+                <p>Laptops</p>
+            </div>
+
+            <div class="category-card">
+                <span>🎧</span>
+                <p>Headphones</p>
+            </div>
+
+            <div class="category-card">
+                <span>⌚</span>
+                <p>Smart Watches</p>
+            </div>
+
+            <div class="category-card">
+                <span>👟</span>
+                <p>Footwear</p>
+            </div>
+
+            <div class="category-card">
+                <span>👕</span>
+                <p>Fashion</p>
+            </div>
+
+            <div class="category-card">
+                <span>🏠</span>
+                <p>Home Appliances</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+
+        <div class="feature-card">
+            <span>⚡</span>
+            <div>
+                <h3>Instant Comparison</h3>
+                <p>Get results in seconds</p>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <span>🛡️</span>
+            <div>
+                <h3>Trusted Stores</h3>
+                <p>Compare multiple stores</p>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <span>💰</span>
+            <div>
+                <h3>Save Money</h3>
+                <p>Find the lowest price</p>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <span>😊</span>
+            <div>
+                <h3>Easy to Use</h3>
+                <p>Simple and fast search</p>
+            </div>
+        </div>
+
+    </section>
+
 </body>
 </html>
