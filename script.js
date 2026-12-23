@@ -1,54 +1,55 @@
 
-const productImage = document.getElementById("productImage");
+const imageInput = document.getElementById("productImage");
+const imagePreview = document.getElementById("imagePreview");
 const uploadArea = document.querySelector(".upload-area");
 
-productImage.addEventListener("change", function () {
+function showImage(file) {
 
-    const file = this.files[0];
-
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-        alert("Please upload a valid image!");
+    if (!file || !file.type.startsWith("image/")) {
+        alert("Please select a valid image!");
         return;
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-        alert("Image must be less than 5MB!");
-        return;
-    }
+    const imageURL = URL.createObjectURL(file);
 
-    // Display image preview
-    const reader = new FileReader();
+    imagePreview.innerHTML = `
+        <img src="${imageURL}" width="180">
+        <p>${file.name}</p>
+        <button id="removeImage">Remove Image</button>
+    `;
 
-    reader.onload = function (event) {
+    document.getElementById("removeImage").addEventListener("click", function() {
+        URL.revokeObjectURL(imageURL);
+        imageInput.value = "";
+        imagePreview.innerHTML = "";
+    });
+}
 
-        let preview = document.getElementById("imagePreview");
-
-        if (!preview) {
-            preview = document.createElement("img");
-            preview.id = "imagePreview";
-
-            preview.style.width = "150px";
-            preview.style.height = "150px";
-            preview.style.objectFit = "contain";
-            preview.style.marginTop = "15px";
-            preview.style.borderRadius = "12px";
-
-            uploadArea.appendChild(preview);
-        }
-
-        preview.src = event.target.result;
-
-        uploadArea.querySelector("h3").textContent =
-            "Image uploaded successfully!";
-
-        uploadArea.querySelector("p").textContent =
-            file.name;
-
-        console.log("Uploaded image:", file);
-    };
-
-    reader.readAsDataURL(file);
-
+// Normal upload
+imageInput.addEventListener("change", function() {
+    showImage(this.files[0]);
 });
+
+// Drag over
+uploadArea.addEventListener("dragover", function(e) {
+    e.preventDefault();
+    uploadArea.style.background = "#eeeaff";
+});
+
+// Drag leave
+uploadArea.addEventListener("dragleave", function() {
+    uploadArea.style.background = "#faf9ff";
+});
+
+// Drop image
+uploadArea.addEventListener("drop", function(e) {
+    e.preventDefault();
+
+    uploadArea.style.background = "#faf9ff";
+
+    const file = e.dataTransfer.files[0];
+
+    showImage(file);
+});
+
+
